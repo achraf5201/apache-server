@@ -1,0 +1,30 @@
+<?php
+$email = "alex@example.com";
+$phrase = "PHP is fun, and php is popular";
+$etudiants = [
+    "Sara" => 14,
+    "Ali" => 18,
+    "Maya" => 16
+];
+
+echo strlen($email) . "\n";                    // 16
+echo substr($email, 0, 4) . "\n";              // alex
+echo implode(", ", ["red", "green", "blue"]) . "\n"; // red, green, blue
+print_r(explode("@", $email));                  // Array ( [0] => alex [1] => example.com )
+
+arsort($etudiants);
+print_r($etudiants); // Ali => 18, Maya => 16, Sara => 14
+
+asort($etudiants);
+print_r($etudiants); // Sara => 14, Maya => 16, Ali => 18
+
+krsort($etudiants);
+print_r($etudiants); // Sara => 14, Maya => 16, Ali => 18 (keys descending Z -> A)
+
+ksort($etudiants);
+print_r($etudiants); // Ali => 18, Maya => 16, Sara => 14 (keys ascending A -> Z)
+
+echo strpos($phrase, "php") . "\n";   // 21
+echo stripos($phrase, "php") . "\n";  // 0
+echo strrpos($phrase, "er") . "\n";   // false (no "er" found)
+?>
