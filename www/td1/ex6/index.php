@@ -7,48 +7,33 @@
 </head>
 <body>
     <?php
-
-        $etudiants = [
-            "Yassine" => 14,
-            "Khadija" => 18,
-            "Amine" => 12
-        ];
-        $nombre_character = [];
-        $keys = array_keys($etudiants);
-        foreach ($keys as $key) {
-            $nombre_character[$key] = strlen($key);
-        }
-
-        echo "name with length <br>";
-        foreach ($nombre_character as $key => $value) {
-            echo $key . " => " . $value . "<br>";
-        }
-        echo "<br>name with length >= 6 <br>";
-        foreach ($nombre_character as $key => $value) {
-            if (strlen($key) >= 6) {
-                echo $key . " => " . $value . "<br>";
+        function prixPhotocopiesIf($nombre) {
+            if ($nombre <= 10) {
+                return $nombre * 0.60;
+            } elseif ($nombre <= 30) {
+                return 10 * 0.60 + ($nombre - 10) * 0.50;
+            } else {
+                return 10 * 0.60 + 20 * 0.50 + ($nombre - 30) * 0.40;
             }
         }
+        function prixPhotocopiesSwitch($nombre) {
+            switch (true) {
+                case ($nombre <= 10):
+                    return $nombre * 0.60;
 
-        $etudiants["achraf"] = 20;
-        $top_score = max($etudiants);
-        $top_etudient = array_search($top_score, $etudiants);
+                case ($nombre <= 30):
+                    return 10 * 0.60 + ($nombre - 10) * 0.50;
 
-        $moyenne = array_sum($etudiants) / count($etudiants);
-        echo "Moyenne : " . $moyenne . "<br>";
-        $sommeCarresEcarts = 0;
-        foreach ($etudiants as $note) {
-            $sommeCarresEcarts += ($note - $moyenne) ** 2;
-        }
-
-        $ecartType = sqrt($sommeCarresEcarts / count($etudiants));
-
-        echo "Écart type : " . $ecartType;
-
-        foreach ($etudiants as $etudiant => $note) {
-            if ($note < 0 || $note > 20) {
-                unset($etudiants[$etudiant]);
+                default:
+                    return 10 * 0.60 + 20 * 0.50 + ($nombre - 30) * 0.40;
             }
+        }
+        function prixPhotocopiesMatch($nombre) {
+            return match (true) {
+                $nombre <= 10 => $nombre * 0.60,
+                $nombre <= 30 => 10 * 0.60 + ($nombre - 10) * 0.50,
+                default       => 10 * 0.60 + 20 * 0.50 + ($nombre - 30) * 0.40,
+            };
         }
     ?>
 </body>
