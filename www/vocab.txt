@@ -1,30 +1,23 @@
-<?php
-$email = "alex@example.com";
-$phrase = "PHP is fun, and php is popular";
-$etudiants = [
-    "Sara" => 14,
-    "Ali" => 18,
-    "Maya" => 16
-];
-
-echo strlen($email) . "\n";                    // 16
-echo substr($email, 0, 4) . "\n";              // alex
-echo implode(", ", ["red", "green", "blue"]) . "\n"; // red, green, blue
-print_r(explode("@", $email));                  // Array ( [0] => alex [1] => example.com )
-
-arsort($etudiants);
-print_r($etudiants); // Ali => 18, Maya => 16, Sara => 14
-
-asort($etudiants);
-print_r($etudiants); // Sara => 14, Maya => 16, Ali => 18
-
-krsort($etudiants);
-print_r($etudiants); // Sara => 14, Maya => 16, Ali => 18 (keys descending Z -> A)
-
-ksort($etudiants);
-print_r($etudiants); // Ali => 18, Maya => 16, Sara => 14 (keys ascending A -> Z)
-
-echo strpos($phrase, "php") . "\n";   // 21
-echo stripos($phrase, "php") . "\n";  // 0
-echo strrpos($phrase, "er") . "\n";   // false (no "er" found)
-?>
+strlen($chaine) — renvoie le nombre de caractères d’une chaîne.
+substr($chaine, $debut, $longueur) — extrait une partie d’une chaîne.
+explode($separateur, $chaine) — découpe une chaîne en tableau.
+implode($separateur, $tableau) — assemble les éléments d’un tableau en chaîne.
+strpos($phrase, $recherche) — position de la première occurrence, sensible à la casse ; renvoie false si absente.
+stripos($phrase, $recherche) — même recherche, sans distinguer majuscules et minuscules.
+strrpos($phrase, $recherche) — position de la dernière occurrence, sensible à la casse.
+echo $valeur — affiche une valeur (instruction, pas une fonction).
+foreach ($tableau as $valeur) — parcourt les valeurs d’un tableau.
+foreach ($tableau as $cle => $valeur) — parcourt les clés et les valeurs.
+$tableau[] = $valeur — ajoute une valeur à la fin d’un tableau indexé.
+$tableau[$cle] = $valeur — ajoute ou modifie une entrée associative.
+array_keys($tableau) — renvoie les clés du tableau.
+array_search($valeur, $tableau, true) — recherche la clé correspondant à une valeur ; renvoie false si absente.
+count($tableau) — renvoie le nombre d’éléments.
+max($tableau) — renvoie la plus grande valeur.
+array_sum($tableau) — calcule la somme des valeurs.
+sqrt($nombre) — calcule la racine carrée.
+unset($tableau[$cle]) — supprime une entrée du tableau.
+arsort($tableau) — trie par valeur décroissante en préservant les clés.
+asort($tableau) — trie par valeur croissante en préservant les clés.
+krsort($tableau) — trie par clé décroissante.
+ksort($tableau) — trie par clé croissante.

@@ -30,6 +30,26 @@
             }
         }
 
+        $etudiants["achraf"] = 20;
+        $top_score = max($etudiants);
+        $top_etudient = array_search($top_score, $etudiants);
+
+        $moyenne = array_sum($etudiants) / count($etudiants);
+        echo "Moyenne : " . $moyenne . "<br>";
+        $sommeCarresEcarts = 0;
+        foreach ($etudiants as $note) {
+            $sommeCarresEcarts += ($note - $moyenne) ** 2;
+        }
+
+        $ecartType = sqrt($sommeCarresEcarts / count($etudiants));
+
+        echo "Écart type : " . $ecartType;
+
+        foreach ($etudiants as $etudiant => $note) {
+            if ($note < 0 || $note > 20) {
+                unset($etudiants[$etudiant]);
+            }
+        }
     ?>
 </body>
 </html>
