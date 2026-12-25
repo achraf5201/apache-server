@@ -20,29 +20,32 @@
             $a = str_pad($date["annee"], 2, "0", STR_PAD_LEFT);
             return "{$j}-{$m}-{$a}";
         }
-        function format3($date, $mois){
+        function format3($date){
+            $mois = ["Janvier", "Fevrier", "Mars", "Avril", "Mai", "Juin", "Juillet", "Aout", "Septembre", "Octobre", "Novembre", "Décembre"];
             $j = str_pad($date["jour"], 2, "0", STR_PAD_LEFT);
             $m = $mois[$date["mois"] - 1];
             $a = str_pad($date["annee"], 2, "0", STR_PAD_LEFT);
             return "{$j} {$m} {$a}";
         }
-        function format4($date, $mois){
+        function format4($date){
+            $mois = ["Janvier", "Fevrier", "Mars", "Avril", "Mai", "Juin", "Juillet", "Aout", "Septembre", "Octobre", "Novembre", "Décembre"];
             $j = str_pad($date["jour"], 2, "0", STR_PAD_LEFT);
             $m = substr($mois[$date["mois"] - 1], 0, 3);
             $a = str_pad($date["annee"], 2, "0", STR_PAD_LEFT);
-            return "{$j}/{$m}/{$a}";
+            return "{$j} {$m} {$a}";
         }
 
-        $mois = ["Janvier", "Fevrier", "Mars", "Avril", "Mai", "Juin", "Juillet", "Aout", "Septembre", "Octobre", "Novembre", "Décembre"];
+        function afficher($date, callable $callback){
+            echo $callback($date) . "<br>";
+        }
+
         $date = ["jour" => 30, "mois" => 9, "annee" => 2026];
 
-        echo format1($date);
-        echo "<br>";
-        echo format2($date);
-        echo "<br>";
-        echo format3($date, $mois);
-        echo "<br>";
-        echo format4($date, $mois);
+        afficher($date, "format1");
+        afficher($date, "format2");
+        afficher($date, "format3");
+        afficher($date, "format4");
+
     ?>
 </body>
 </html>
